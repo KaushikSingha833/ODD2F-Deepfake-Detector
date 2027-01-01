@@ -1,0 +1,194 @@
+{
+  "dino_single": {
+    "label": "DINOv2 CLS Only (Baseline)",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "summary": {
+      "acc": {
+        "mean": 90.33,
+        "std": 0.31
+      },
+      "auc": {
+        "mean": 96.62,
+        "std": 0.1
+      },
+      "prec": {
+        "mean": 93.46,
+        "std": 0.18
+      },
+      "rec": {
+        "mean": 86.74,
+        "std": 0.76
+      },
+      "f1": {
+        "mean": 89.97,
+        "std": 0.37
+      },
+      "train_seconds": {
+        "mean": 11.12,
+        "std": 0.07
+      },
+      "per_domain": {
+        "140K": {
+          "mean": 91.0,
+          "std": 0.0
+        },
+        "CIFAKE": {
+          "mean": 89.22,
+          "std": 0.57
+        },
+        "StyleGAN2": {
+          "mean": 90.78,
+          "std": 0.42
+        }
+      }
+    }
+  },
+  "dino_multilayer": {
+    "label": "DINOv2 Multi-Layer (B6+B9+B12+FG)",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "summary": {
+      "acc": {
+        "mean": 94.37,
+        "std": 0.1
+      },
+      "auc": {
+        "mean": 98.5,
+        "std": 0.05
+      },
+      "prec": {
+        "mean": 95.73,
+        "std": 0.43
+      },
+      "rec": {
+        "mean": 92.89,
+        "std": 0.48
+      },
+      "f1": {
+        "mean": 94.29,
+        "std": 0.11
+      },
+      "train_seconds": {
+        "mean": 16.44,
+        "std": 0.94
+      },
+      "per_domain": {
+        "140K": {
+          "mean": 95.11,
+          "std": 0.63
+        },
+        "CIFAKE": {
+          "mean": 92.89,
+          "std": 0.83
+        },
+        "StyleGAN2": {
+          "mean": 95.11,
+          "std": 0.31
+        }
+      }
+    }
+  },
+  "dino_ela_concat": {
+    "label": "DINOv2 + Diff-ELA (Concat)",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "summary": {
+      "acc": {
+        "mean": 90.26,
+        "std": 0.14
+      },
+      "auc": {
+        "mean": 96.64,
+        "std": 0.11
+      },
+      "prec": {
+        "mean": 94.37,
+        "std": 0.47
+      },
+      "rec": {
+        "mean": 85.63,
+        "std": 0.64
+      },
+      "f1": {
+        "mean": 89.79,
+        "std": 0.18
+      },
+      "train_seconds": {
+        "mean": 13.58,
+        "std": 1.08
+      },
+      "per_domain": {
+        "140K": {
+          "mean": 90.11,
+          "std": 0.87
+        },
+        "CIFAKE": {
+          "mean": 89.44,
+          "std": 0.63
+        },
+        "StyleGAN2": {
+          "mean": 91.22,
+          "std": 0.31
+        }
+      }
+    }
+  },
+  "odd2f_v2_gated": {
+    "label": "ODD\u00b2F 2.0 (Attn-Masked + Gated)",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "summary": {
+      "acc": {
+        "mean": 93.41,
+        "std": 0.28
+      },
+      "auc": {
+        "mean": 98.24,
+        "std": 0.04
+      },
+      "prec": {
+        "mean": 95.11,
+        "std": 1.08
+      },
+      "rec": {
+        "mean": 91.56,
+        "std": 1.75
+      },
+      "f1": {
+        "mean": 93.28,
+        "std": 0.38
+      },
+      "train_seconds": {
+        "mean": 40.85,
+        "std": 4.52
+      },
+      "per_domain": {
+        "140K": {
+          "mean": 94.0,
+          "std": 0.82
+        },
+        "CIFAKE": {
+          "mean": 92.22,
+          "std": 0.68
+        },
+        "StyleGAN2": {
+          "mean": 94.0,
+          "std": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ODD²F 2.0 — Forensic Deepfake Detection Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">ODD²F <span>2.0</span></div>
+      <div>
+        <h1>Forensic Deepfake Detection Studio</h1>
+        <p class="subtitle">Multi-Layer DINOv2 ViT-S/14 &bull; Attention-Masked Multi-Q Diff-ELA</p>
+      </div>
+    </div>
+    <div class="topbar-stats">
+      <div class="pill"><span>Best Acc</span><strong>94.78%</strong></div>
+      <div class="pill"><span>ROC-AUC</span><strong>98.63%</strong></div>
+      <div class="pill pill-live"><span class="dot"></span>5-Seed Ready</div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Upload & Controls -->
+    <section class="panel upload-panel">
+      <div id="dropzone" class="dropzone">
+        <input id="fileInput" type="file" accept="image/*" hidden />
+        <div class="dz-icon">&#128269;</div>
+        <h2>Drop a face image to analyze</h2>
+        <p>Supports JPG, PNG, WEBP &bull; Click to browse or press <strong>Ctrl+V</strong> to paste</p>
+        <div class="dz-actions">
+          <button id="browseBtn" type="button" class="btn btn-primary">Choose Image</button>
+          <label class="toggle-wrap">
+            <input id="compareV1" type="checkbox" checked />
+            <span>Compare with ODD²F 1.0 Backup</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="loadingBar" class="loading-bar hidden">
+        <div class="spinner"></div>
+        <span>Running Multi-Layer DINOv2 + Attention-Masked Diff-ELA analysis&hellip;</span>
+      </div>
+      <div id="errorBox" class="error-box hidden"></div>
+    </section>
+
+    <!-- Results Section -->
+    <section id="resultsSection" class="results-section hidden">
+      <!-- Primary Verdict Banner -->
+      <div id="verdictCard" class="verdict-card">
+        <div class="verdict-left">
+          <span class="verdict-tag">PRIMARY VERDICT &bull; TWO-STAGE ODD²F 2.0 (5-SEED ENSEMBLE)</span>
+          <div class="verdict-row">
+            <span id="verdictLabel" class="verdict-label">--</span>
+            <span id="verdictConf" class="verdict-conf">--%</span>
+          </div>
+          <div class="prob-bar">
+            <div id="probFakeBar" class="prob-fake" style="width: 50%"></div>
+          </div>
+          <div class="prob-labels">
+            <span id="fakePctText">Synthetic (Fake): --%</span>
+            <span id="realPctText">Authentic (Real): --%</span>
+          </div>
+        </div>
+        <div class="verdict-meta">
+          <div><span>File</span><strong id="metaFile">--</strong></div>
+          <div><span>Resolution</span><strong id="metaRes">--</strong></div>
+          <div><span>Format</span><strong id="metaFmt">--</strong></div>
+          <div><span>Latency</span><strong id="metaLat">--</strong></div>
+          <div><span>Device</span><strong id="metaDev">--</strong></div>
+        </div>
+      </div>
+
+      <!-- 4-Panel Forensic Maps -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Live Forensic Visualizations</h3>
+          <span class="hint">Pixel-aligned 16&times;16 DINOv2 patch attention &amp; compression residuals</span>
+        </div>
+        <div class="visual-grid">
+          <figure class="vis-card">
+            <img id="visOriginal" alt="Original RGB" />
+            <figcaption><strong>Original RGB</strong><span>Input face image</span></figcaption>
+          </figure>
+          <figure class="vis-card">
+            <img id="visAttention" alt="DINOv2 Attention" />
+            <figcaption><strong>DINOv2 Attention</strong><span>Foreground focus (ignores blank bg)</span></figcaption>
+          </figure>
+          <figure class="vis-card">
+            <img id="visDiffEla" alt="Multi-Q Diff-ELA" />
+            <figcaption><strong>Multi-Q Diff-ELA</strong><span>R: Q95 &bull; G: Q75 &bull; B: Slope</span></figcaption>
+          </figure>
+          <figure class="vis-card">
+            <img id="visBoundary" alt="Boundary Ring" />
+            <figcaption><strong>Boundary Ring</strong><span>Subject&ndash;background blending zone</span></figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Model Comparison -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Side-by-Side Model Comparison</h3>
+          <span class="hint">Verified on same 900-image zero-leakage test split</span>
+        </div>
+        <div id="compareGrid" class="compare-grid"></div>
+      </div>
+
+      <!-- Compression Telemetry -->
+      <div class="telemetry-strip">
+        <div class="tel-item"><span>Reliability Gate</span><strong id="statGate">--</strong></div>
+        <div class="tel-item"><span>FG Residual (Q95)</span><strong id="statQ95">--</strong></div>
+        <div class="tel-item"><span>Compression Slope</span><strong id="statSlope">--</strong></div>
+        <div class="tel-item"><span>140K Test Acc</span><strong>95.33%</strong></div>
+        <div class="tel-item"><span>CIFAKE Test Acc</span><strong>94.67%</strong></div>
+        <div class="tel-item"><span>StyleGAN2 Test Acc</span><strong>94.33%</strong></div>
+      </div>
+    </section>
+
+    <!-- Session History -->
+    <section id="historySection" class="panel hidden">
+      <div class="panel-head">
+        <h3>Recent Tests</h3>
+        <button id="clearHistoryBtn" type="button" class="btn-link">Clear</button>
+      </div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    ODD²F 2.0 Forensic Studio &bull; Zero old files modified &bull; Local offline inference
+  </footer>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
+

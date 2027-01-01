@@ -1,0 +1,22 @@
+{
+  "train": 1400,
+  "val": 300,
+  "test": 300,
+  "multilayer": {
+    "name": "DINOv2 Multi-Layer (140K-Only, 5-Seed Ens.)",
+    "acc": 90.67,
+    "auc": 97.64,
+    "prec": 93.57,
+    "rec": 87.33,
+    "f1": 90.34
+  },
+  "odd2f_v2_residual": {
+    "name": "ODD\u00b2F 2.0 Residual Diff-ELA (140K-Only, 5-Seed Ens.)",
+    "acc": 91.0,
+    "auc": 97.67,
+    "prec": 94.24,
+    "rec": 87.33,
+    "f1": 90.66
+  },
+  "seconds": 114.26
+}

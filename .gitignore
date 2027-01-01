@@ -38,3 +38,12 @@ ui/control.json
 *.jpg
 *.jpeg
 *.png
+
+# ODD²F 2.0 large feature cache (reproducible via extract_features.py)
+odd2f_v2/cache/
+odd2f_v2/extra_data/
+*.pt
+
+# Keep small ODD²F 2.0 result & Review 1 report graphs visible on GitHub
+!odd2f_v2/results/*.png
+!odd2f_v2/review1_140k/*.png

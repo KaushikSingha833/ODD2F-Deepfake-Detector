@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ODD²F 2.0 — Interactive Architecture Animation (Review 1)</title>
+  <style>
+    :root {
+      --bg: #080d18; --surface: #0f172a; --card: #162138; --border: rgba(148,163,184,.2);
+      --cyan: #38bdf8; --green: #10b981; --purple: #a78bfa; --amber: #facc15; --red: #ef4444;
+      --text: #f1f5f9; --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at 15% 10%, #111f3e 0%, var(--bg) 55%);
+      color: var(--text); min-height: 100vh; display: flex; flex-direction: column;
+    }
+    header {
+      padding: 16px 28px; display: flex; justify-content: space-between; align-items: center;
+      background: rgba(11,18,34,.9); border-bottom: 1px solid var(--border); flex-wrap: wrap; gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .badge {
+      background: linear-gradient(135deg, #2563eb, var(--cyan)); padding: 7px 13px; border-radius: 9px;
+      font-weight: 800; letter-spacing: .4px;
+    }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: .86rem;
+    }
+    button:hover { border-color: var(--cyan); }
+    button.primary { background: linear-gradient(135deg, #2563eb, var(--cyan)); border: none; }
+    button.active { border-color: var(--cyan); background: rgba(56,189,248,.16); color: var(--cyan); }
+
+    main { max-width: 1180px; width: 100%; margin: 22px auto; padding: 0 22px; flex: 1; }
+    .stage-bar { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+    .stage-chip {
+      flex: 1; min-width: 130px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; text-align: center; cursor: pointer; transition: .25s;
+      font-size: .8rem; color: var(--muted);
+    }
+    .stage-chip strong { display: block; color: var(--text); margin-bottom: 2px; }
+    .stage-chip.active { border-color: var(--cyan); background: rgba(56,189,248,.12); box-shadow: 0 0 20px rgba(56,189,248,.22); }
+
+    .scene {
+      background: rgba(15,23,42,.88); border: 1px solid var(--border); border-radius: 18px;
+      padding: 28px; min-height: 460px; display: none; animation: fadeIn .45s ease;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45);
+    }
+    .scene.active { display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .title { text-align: center; }
+    .title h2 { font-size: 1.6rem; margin-bottom: 6px; }
+    .title p { color: var(--cyan); font-size: .96rem; }
+
+    .row { display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap; }
+    .img-card {
+      background: var(--card); border: 2px solid var(--border); border-radius: 14px; padding: 10px;
+      text-align: center; width: 195px; transition: .3s;
+    }
+    .img-card.cyan { border-color: var(--cyan); }
+    .img-card.green { border-color: var(--green); }
+    .img-card.purple { border-color: var(--purple); }
+    .img-card.pink { border-color: #f472b6; }
+    .img-card.red { border-color: var(--red); }
+    .img-card img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 8px; display: block; }
+    .img-card strong { display: block; margin-top: 8px; font-size: .86rem; }
+    .img-card span { font-size: .74rem; color: var(--muted); }
+
+    .box {
+      background: var(--card); border: 2px solid var(--border); border-radius: 14px; padding: 18px 22px;
+      min-width: 210px; text-align: center;
+    }
+    .box.cyan { border-color: var(--cyan); background: rgba(14,40,68,.8); }
+    .box.green { border-color: var(--green); background: rgba(12,44,38,.8); }
+    .box.purple { border-color: var(--purple); background: rgba(34,26,64,.8); }
+    .box.amber { border-color: var(--amber); background: rgba(46,38,16,.7); }
+    .box h3 { font-size: 1.05rem; margin-bottom: 6px; }
+    .box p { font-size: .84rem; color: var(--muted); }
+
+    .flow-arrow {
+      font-size: 1.8rem; color: var(--cyan); font-weight: 900;
+      animation: pulseArrow 1.1s infinite ease-in-out;
+    }
+    .flow-arrow.green { color: var(--green); }
+    @keyframes pulseArrow { 0%,100% { opacity: .45; transform: translateX(0); } 50% { opacity: 1; transform: translateX(5px); } }
+
+    .verdict-box {
+      background: linear-gradient(125deg, rgba(239,68,68,.18), var(--card) 65%);
+      border: 2px solid var(--red); border-radius: 16px; padding: 24px 30px; min-width: 460px; flex: 1;
+    }
+    .verdict-row { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0 14px; }
+    .verdict-row .big { font-size: 2.1rem; font-weight: 800; color: #f87171; }
+    .bar { height: 14px; border-radius: 999px; background: var(--green); overflow: hidden; }
+    .bar > div { height: 100%; background: var(--red); width: 0; transition: width 1.1s ease; }
+    .cmp-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 6px; }
+    .cmp { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
+    .cmp.win { border: 2px solid var(--green); background: rgba(16,185,129,.12); }
+    .note { text-align: center; color: var(--muted); font-size: .9rem; }
+    .progress { height: 4px; background: rgba(255,255,255,.08); margin-top: 16px; border-radius: 99px; overflow: hidden; }
+    .progress > div { height: 100%; background: var(--cyan); width: 0; transition: width .35s linear; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="badge">ODD²F 2.0</div>
+      <div>
+        <strong>Interactive Architecture Animation</strong>
+        <div style="font-size:.8rem;color:var(--muted)">Review 1 · Real 140K Test Face · Click any stage or press Auto-Play</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button id="playBtn" class="primary">Pause</button>
+      <button id="prevBtn">&larr; Prev</button>
+      <button id="nextBtn">Next &rarr;</button>
+      <button id="replayBtn">Replay</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="stage-bar" id="stageBar">
+      <div class="stage-chip active" data-i="0"><strong>1. Input</strong>224×224 Face</div>
+      <div class="stage-chip" data-i="1"><strong>2. Dual Split</strong>ViT + Diff-ELA</div>
+      <div class="stage-chip" data-i="2"><strong>3. Multi-Depth</strong>Blocks 6, 9, 12</div>
+      <div class="stage-chip" data-i="3"><strong>4. Attn Mask</strong>Face &amp; Boundary</div>
+      <div class="stage-chip" data-i="4"><strong>5. Gate Fusion</strong>Residual α</div>
+      <div class="stage-chip" data-i="5"><strong>6. Verdict</strong>V1 vs V2 Gain</div>
+    </div>
+
+    <!-- Scene 1 -->
+    <section class="scene active">
+      <div class="title">
+        <h2>How ODD²F 2.0 Detects Deepfakes</h2>
+        <p>Multi-Depth DINOv2 ViT-S/14 &bull; Attention-Masked Multi-Q Diff-ELA &bull; Learned Reliability Gate</p>
+      </div>
+      <div class="row">
+        <div class="img-card cyan" style="width:230px">
+          <img src="video_assets/input_face.png" alt="Input Face" />
+          <strong>Input Face (224 × 224 × 3)</strong>
+          <span>Real sample from 140K Test Set (FAKE)</span>
+        </div>
+      </div>
+      <p class="note">Watch this exact image travel step-by-step through every module of ODD²F 2.0 with real extracted maps.</p>
+    </section>
+
+    <!-- Scene 2 -->
+    <section class="scene">
+      <div class="title"><h2>Stage 2: Dual-Stream Decomposition</h2><p>Semantic Vision Transformer + 3-Channel Multi-Quality Differential ELA</p></div>
+      <div class="row">
+        <div class="img-card cyan"><img src="video_assets/patch_grid.png" /><strong>16×16 Patch Grid</strong><span>DINOv2 ViT-S/14 input</span></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="img-card green" style="width:160px"><img src="video_assets/ela_q95.png" /><strong>Ch 1: Q95 ELA</strong><span>|x − J₉₅(x)|</span></div>
+        <div class="img-card purple" style="width:160px"><img src="video_assets/ela_q75.png" /><strong>Ch 2: Q75 ELA</strong><span>|x − J₇₅(x)|</span></div>
+        <div class="img-card green" style="width:160px"><img src="video_assets/ela_slope.png" /><strong>Ch 3: Slope</strong><span>|J₉₅ − J₇₅|</span></div>
+      </div>
+      <p class="note">Multi-Q Diff-ELA captures how fast pixels degrade across JPEG qualities — far more informative than single q=95 ELA.</p>
+    </section>
+
+    <!-- Scene 3 -->
+    <section class="scene">
+      <div class="title"><h2>Stage 3: Multi-Depth DINOv2 Feature Extraction</h2><p>Intermediate layers keep fine skin/edge cues that Block 12 alone discards</p></div>
+      <div class="row">
+        <div class="box cyan"><h3>Block 6 (384-d)</h3><p>Fine skin texture &amp; micro-edges</p></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="box cyan"><h3>Block 9 (384-d)</h3><p>Mid-level blending cues</p></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="box purple"><h3>Block 12 (384-d)</h3><p>Global anatomy &amp; semantics</p></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="img-card purple"><img src="video_assets/attn_overlay.png" /><strong>Real Attention Map</strong><span>CLS &rarr; Patch focus</span></div>
+      </div>
+      <p class="note">Concatenated Multi-Depth descriptor = <strong>1536-d</strong> (B6 + B9 + B12 + Foreground Patch).</p>
+    </section>
+
+    <!-- Scene 4 -->
+    <section class="scene">
+      <div class="title"><h2>Stage 4: Attention-Masked Forensic Isolation</h2><p>DINOv2 tells the forensic stream WHERE the face is — ignoring empty backgrounds</p></div>
+      <div class="row">
+        <div class="img-card purple"><img src="video_assets/attn_overlay.png" /><strong>Foreground Mask</strong><span>16×16 weights</span></div>
+        <div class="flow-arrow green">&times;</div>
+        <div class="img-card green"><img src="video_assets/diff_ela.png" /><strong>Multi-Q Diff-ELA</strong><span>12×16×16 grid</span></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="img-card pink"><img src="video_assets/boundary_overlay.png" /><strong>Boundary Ring</strong><span>attn × (1 − attn)</span></div>
+        <div class="flow-arrow green">&rarr;</div>
+        <div class="box green"><h3>68-d Forensic Vector</h3><p>FG (12) + Ring (12)<br/>+ Global (12) + CNN (32)</p></div>
+      </div>
+      <p class="note">Directly fixes ODD²F 1.0’s degenerate 1×1 CBAM and blank-white-background weakness.</p>
+    </section>
+
+    <!-- Scene 5 -->
+    <section class="scene">
+      <div class="title"><h2>Stage 5: Zero-Initialized Residual &amp; Reliability Gate</h2><p>Diff-ELA only contributes when its forensic residual is reliable</p></div>
+      <div class="row">
+        <div class="box cyan"><h3>Semantic Head</h3><p>1536-d Multi-Layer DINOv2<br/>&rarr; <strong>sem_logits</strong></p></div>
+        <div class="flow-arrow">&rarr;</div>
+        <div class="box amber" style="min-width:300px">
+          <h3>Reliability Gate (α)</h3>
+          <p style="color:#fff;font-size:1.05rem;margin:8px 0"><code>logits = sem + tanh(s) · α · Δ_forensic</code></p>
+          <p>Starts at <strong>s = 0</strong> (safe residual floor!)</p>
+        </div>
+        <div class="flow-arrow green">&larr;</div>
+        <div class="box green"><h3>Forensic Adapter</h3><p>68-d Attn-Masked Diff-ELA<br/>&rarr; <strong>Δ_forensic</strong></p></div>
+      </div>
+      <p class="note">Averaged across a <strong>5-seed ensemble</strong> (seeds 42, 123, 2026, 777, 999) for low variance and stable confidence.</p>
+    </section>
+
+    <!-- Scene 6 -->
+    <section class="scene">
+      <div class="title"><h2>Stage 6: Final Verdict &amp; Review 1 Benchmark (140K Only)</h2><p>100% real measured comparison on the exact same 300 held-out test faces</p></div>
+      <div class="row">
+        <div class="img-card red" style="width:185px"><img src="video_assets/input_face.png" /><strong>140K Test Face</strong><span>Ground Truth: FAKE</span></div>
+        <div class="verdict-box">
+          <div style="font-size:.75rem;color:#fca5a5;font-weight:700;letter-spacing:.8px">5-SEED ENSEMBLE VERDICT</div>
+          <div class="verdict-row"><span class="big">SYNTHETIC (FAKE)</span><span class="big" id="fakePctText" style="color:#fff">--%</span></div>
+          <div class="bar"><div id="fakeBar"></div></div>
+          <div class="cmp-strip" style="margin-top:16px">
+            <div class="cmp"><strong>ODD²F 1.0 (MobileNetV3)</strong><br/>88.00% Acc &bull; 95.73% AUC<br/><span style="font-size:.78rem;color:var(--muted)">F1: 87.59%</span></div>
+            <div class="cmp win"><strong style="color:#6ee7b7">ODD²F 2.0 (DINOv2 + Diff-ELA)</strong><br/><strong>91.00% Acc &bull; 97.67% AUC</strong><br/><span style="font-size:.78rem;color:#6ee7b7">+3.00% Acc &bull; +1.94% AUC &bull; +3.07% F1</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="progress"><div id="progBar"></div></div>
+  </main>
+
+  <script>
+    const scenes = [...document.querySelectorAll(".scene")];
+    const chips = [...document.querySelectorAll(".stage-chip")];
+    const progBar = document.getElementById("progBar");
+    const playBtn = document.getElementById("playBtn");
+    let idx = 0, playing = true, timer = null;
+
+    fetch("video_assets/sample_meta.json").then(r => r.json()).then(m => {
+      window._fakePct = m.pred_fake_pct;
+      updateVerdict();
+    }).catch(() => { window._fakePct = 98.5; });
+
+    function updateVerdict() {
+      const p = window._fakePct ?? 98.5;
+      document.getElementById("fakePctText").textContent = p.toFixed(2) + "%";
+      document.getElementById("fakeBar").style.width = (idx === 5 ? p : 0) + "%";
+    }
+
+    function show(i) {
+      idx = (i + scenes.length) % scenes.length;
+      scenes.forEach((s, k) => s.classList.toggle("active", k === idx));
+      chips.forEach((c, k) => c.classList.toggle("active", k === idx));
+      progBar.style.width = ((idx + 1) / scenes.length * 100) + "%";
+      setTimeout(updateVerdict, 80);
+    }
+
+    function startAuto() {
+      clearInterval(timer);
+      timer = setInterval(() => { if (playing) show(idx + 1); }, 3600);
+    }
+
+    chips.forEach(c => c.addEventListener("click", () => { show(+c.dataset.i); startAuto(); }));
+    document.getElementById("prevBtn").onclick = () => { show(idx - 1); startAuto(); };
+    document.getElementById("nextBtn").onclick = () => { show(idx + 1); startAuto(); };
+    document.getElementById("replayBtn").onclick = () => { playing = true; playBtn.textContent = "Pause"; show(0); startAuto(); };
+    playBtn.onclick = () => { playing = !playing; playBtn.textContent = playing ? "Pause" : "Play"; };
+    show(0);
+    startAuto();
+  </script>
+</body>
+</html>
+

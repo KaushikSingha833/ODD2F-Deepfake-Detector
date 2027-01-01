@@ -1,0 +1,159 @@
+{
+  "multilayer_5seed": {
+    "label": "DINOv2 Multi-Layer (B6+B9+B12+FG)",
+    "seeds": [
+      42,
+      123,
+      2026,
+      777,
+      999
+    ],
+    "total_time_s": 77.63,
+    "single_seed_mean_std": {
+      "acc": {
+        "mean": 94.29,
+        "std": 0.33
+      },
+      "auc": {
+        "mean": 98.51,
+        "std": 0.03
+      },
+      "prec": {
+        "mean": 95.21,
+        "std": 0.96
+      },
+      "rec": {
+        "mean": 93.29,
+        "std": 1.23
+      },
+      "f1": {
+        "mean": 94.23,
+        "std": 0.36
+      },
+      "per_domain": {
+        "140K": {
+          "mean": 95.33,
+          "std": 0.42
+        },
+        "CIFAKE": {
+          "mean": 92.87,
+          "std": 0.89
+        },
+        "StyleGAN2": {
+          "mean": 94.67,
+          "std": 0.56
+        }
+      }
+    },
+    "ensemble_5seed": {
+      "acc": 94.67,
+      "auc": 98.65,
+      "prec": 95.27,
+      "rec": 94.0,
+      "f1": 94.63,
+      "per_domain": {
+        "140K": 95.67,
+        "CIFAKE": 94.33,
+        "StyleGAN2": 94.0
+      }
+    }
+  },
+  "residual_adapter_5seed": {
+    "label": "ODD\u00b2F 2.0 Residual Diff-ELA Adapter",
+    "seeds": [
+      42,
+      123,
+      2026,
+      777,
+      999
+    ],
+    "total_time_s": 204.44,
+    "single_seed_mean_std": {
+      "acc": {
+        "mean": 93.47,
+        "std": 0.79
+      },
+      "auc": {
+        "mean": 98.52,
+        "std": 0.15
+      },
+      "prec": {
+        "mean": 95.93,
+        "std": 0.73
+      },
+      "rec": {
+        "mean": 90.8,
+        "std": 1.75
+      },
+      "f1": {
+        "mean": 93.28,
+        "std": 0.87
+      },
+      "per_domain": {
+        "140K": {
+          "mean": 95.47,
+          "std": 0.96
+        },
+        "CIFAKE": {
+          "mean": 91.27,
+          "std": 0.93
+        },
+        "StyleGAN2": {
+          "mean": 93.67,
+          "std": 1.03
+        }
+      }
+    },
+    "ensemble_5seed": {
+      "acc": 93.89,
+      "auc": 98.69,
+      "prec": 96.25,
+      "rec": 91.33,
+      "f1": 93.73,
+      "per_domain": {
+        "140K": 96.0,
+        "CIFAKE": 91.33,
+        "StyleGAN2": 94.33
+      }
+    },
+    "learned_res_scale_mean": -0.0554
+  },
+  "zeroshot_lodo": {
+    "140K": {
+      "multilayer": {
+        "acc": 94.67,
+        "auc": 98.34,
+        "f1": 94.59
+      },
+      "residual_adapter": {
+        "acc": 94.0,
+        "auc": 98.35,
+        "f1": 93.92
+      }
+    },
+    "CIFAKE": {
+      "multilayer": {
+        "acc": 56.33,
+        "auc": 56.29,
+        "f1": 36.1
+      },
+      "residual_adapter": {
+        "acc": 56.67,
+        "auc": 56.7,
+        "f1": 36.27
+      }
+    },
+    "StyleGAN2": {
+      "multilayer": {
+        "acc": 90.67,
+        "auc": 97.21,
+        "f1": 90.21
+      },
+      "residual_adapter": {
+        "acc": 89.33,
+        "auc": 97.32,
+        "f1": 88.81
+      }
+    }
+  }
+}

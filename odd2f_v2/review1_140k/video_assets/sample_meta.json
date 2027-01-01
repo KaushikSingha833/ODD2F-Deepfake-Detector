@@ -1,0 +1,6 @@
+{
+  "image_path": "d:\\CMP23-89\\Model\\archive\\real_vs_fake\\real-vs-fake\\test\\fake\\356CLE8VOD.jpg",
+  "true_label": "FAKE (140K Test Set)",
+  "pred_fake_pct": 99.93,
+  "pred_real_pct": 0.07
+}

@@ -1,0 +1,47 @@
+{
+  "multilayer_5seed": {
+    "all3": {
+      "acc": 94.67,
+      "auc": 98.65,
+      "prec": 95.27,
+      "rec": 94.0,
+      "f1": 94.63,
+      "per_domain": {
+        "140K": 95.67,
+        "CIFAKE": 94.33,
+        "StyleGAN2": 94.0
+      }
+    },
+    "faces_only": {
+      "acc": 94.83,
+      "auc": 98.99
+    },
+    "val_auc": 98.52
+  },
+  "twostage_odd2f_v2_5seed": {
+    "all3": {
+      "acc": 94.78,
+      "auc": 98.63,
+      "prec": 96.11,
+      "rec": 93.33,
+      "f1": 94.7,
+      "per_domain": {
+        "140K": 95.33,
+        "CIFAKE": 94.67,
+        "StyleGAN2": 94.33
+      }
+    },
+    "faces_only": {
+      "acc": 94.83,
+      "auc": 98.99
+    },
+    "val_auc": 98.52,
+    "mean_tanh_res_scale": -0.0224,
+    "gate_by_domain": {
+      "140K": 0.6664,
+      "CIFAKE": 0.6354,
+      "StyleGAN2": 0.6673
+    }
+  },
+  "total_seconds": 54.28
+}
